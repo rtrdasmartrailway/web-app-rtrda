@@ -154,6 +154,14 @@ describe("applyProcurementTableOverrides", () => {
     expect(rowsForYear(updated.contentHtml, "ปี 2570")).toEqual([
       [
         "1",
+        "21 ธันวาคม 2569",
+        "ประกวดราคาเช่ารถยนต์ไฟฟ้า จำนวน 1 คัน ระยะเวลา 5 ปี ด้วยวิธีประกวดราคาอิเล็กทรอนิกส์ (e-bidding)",
+        "1,202,000.00",
+        "สทร.03/2570",
+        "PDF",
+      ],
+      [
+        "2",
         "10 พฤศจิกายน 2569",
         "การเช่าเช่ายานพาหนะ (รถตู้โดยสารขนาด 12 ที่นั่ง) จำนวน 1 คัน ตามประกาศ สถาบันวิจัยและพัฒนาเทคโนโลยีระบบราง (องค์การมหาชน)",
         "1,485,000.00",
@@ -161,7 +169,7 @@ describe("applyProcurementTableOverrides", () => {
         "PDF",
       ],
       [
-        "2",
+        "3",
         "1 ตุลาคม 2569",
         "ประกวดราคาเช่ายานพาหนะ (รถตู้โดยสารขนาด 12 ที่นั่ง) จำนวน 1 คัน ด้วยวิธีประกวดราคาอิเล็กทรอนิกส์ (e-bidding)",
         "1,485,000.00",
@@ -169,6 +177,9 @@ describe("applyProcurementTableOverrides", () => {
         "PDF",
       ],
     ]);
+    expect(updated.contentHtml).toContain(
+      'href="/procurement-documents/procurement-invitation-ev-rental-5-years-2570-25691221.pdf"',
+    );
     expect(updated.contentHtml).toContain(
       'href="/procurement-invitation-van-rental-12-seat-2570-25691001.pdf"',
     );

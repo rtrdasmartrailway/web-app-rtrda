@@ -20,7 +20,7 @@ const PROCUREMENT_PLAN_ROWS_2570 = [
     date: "1 ธันวาคม 2569",
     project:
       "จ้างที่ปรึกษาโครงการวิจัยและพัฒนาระบบติดตามและประเมินสภาพโครงสร้างทางยกระดับรถไฟ",
-    href: "/procurement-documents/procurement-plan-2570-20261201.pdf",
+    href: "/procurement-documents/procurement-plan-2570-20261201-revised-20261215.pdf",
   },
   {
     date: "23 พฤศจิกายน 2569",
