@@ -23,8 +23,7 @@ const STAFF_SELECTION_DOCUMENT_URL =
 const STAFF_RECRUITMENT_DATE = "15 ธันวาคม 2569";
 const STAFF_RECRUITMENT_TITLE =
   "รับสมัครบุคคลเพื่อคัดเลือกและบรรจุแต่งตั้งเป็นเจ้าหน้าที่ ครั้งที่ 3/2569";
-const STAFF_RECRUITMENT_DOCUMENT_URL =
-  "/recruitment-documents/staff-recruitment-3-2569-25691215.pdf";
+const STAFF_RECRUITMENT_DOCUMENT_URL = "/Recruitment_Announcement_rtrda_3/2569";
 
 function isJobApplicationPath(path: string): boolean {
   return normalizeRoutePath(path).replace(/^\/en(?=\/)/, "") === JOB_APPLICATION_PATH;

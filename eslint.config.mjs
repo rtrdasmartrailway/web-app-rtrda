@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Generated Prisma client (npx prisma generate).
     "src/generated/**",
+    // Unmodified decoder distribution bundled from pdfjs-dist.
+    "public/pdfjs-wasm/**",
   ]),
 ]);
 
