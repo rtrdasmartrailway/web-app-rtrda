@@ -401,8 +401,8 @@ describe("applyBoardExecutiveOverride", () => {
         )
         .get(),
     ).toEqual([
-      "Anan Pho Nimdaeng",
-      "Dr. Weeradet Cheevapattananuwong",
+      "Anan Phonimdaeng",
+      "Dr. Weeradej Cheewapattananuwong",
       "Asst. Prof. Dr. Veerachai Archan",
     ]);
     expect(cheerio.load(thai.contentHtml, null, false)("img").eq(0).attr("src")).toBe(
@@ -565,12 +565,12 @@ describe("applyBoardExecutiveOverride", () => {
       "Assoc. Prof. Dr. Chotchai Charoenngam",
       "Thavorn Chalassathien",
       "Asst. Prof. Pisit Saeng-Xuto",
-      "Darun Saengshine",
+      "Daroon Saengchai",
       "Chanchao Chaiyanukij",
       "Dr. Pichet Kunadhamraks",
       "Pattanaphong Phongsupatsamit",
-      "Anan Pho Nimdaeng",
-      "Dr. Weeradet Cheevapattananuwong",
+      "Anan Phonimdaeng",
+      "Dr. Weeradej Cheewapattananuwong",
       "Watcharachan Sirisuwannatash",
       "Asst. Prof. Dr. Veerachai Archan",
       "Dr. Piang-or Loahavilai",
@@ -662,13 +662,13 @@ describe("applyBoardExecutiveOverride", () => {
       )
       .first();
     for (const name of [
-      "Darun Saengshine",
+      "Daroon Saengchai",
       "Chanchao Chaiyanukij",
       "Asst. Prof. Pisit Saeng-Xuto",
-      "Dr. Weeradet Cheevapattananuwong",
+      "Dr. Weeradej Cheewapattananuwong",
       "Watcharachan Sirisuwannatash",
       "Dr. Pichet Kunadhamraks",
-      "Anan Pho Nimdaeng",
+      "Anan Phonimdaeng",
       "Pattanaphong Phongsupatsamit",
       "Asst. Prof. Dr. Veerachai Archan",
     ]) {

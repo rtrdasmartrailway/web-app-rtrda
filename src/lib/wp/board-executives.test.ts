@@ -81,11 +81,12 @@ describe("board executive parser", () => {
 
   it("selects Thai and English content for Darun's popup", () => {
     const thai = getBoardExecutiveDetailByName("ดรุณ แสงฉาย", "th");
-    const english = getBoardExecutiveDetailByName("Darun Saengshine", "en");
+    const english = getBoardExecutiveDetailByName("Daroon Saengchai", "en");
 
     expect(thai?.html).toContain("วิศวกรรมสาธารณสุขเขตร้อน");
     expect(thai?.html).toContain("อธิบดีกรมท่าอากาศยาน");
     expect(english?.html).toContain("Tropical Public Health Engineering");
+    expect(english?.html).toContain("<h2>Daroon Saengchai</h2>");
     expect(english?.html).toContain("Director General, Department of Airports");
     expect(english?.html).not.toContain("วิศวกรรมสาธารณสุขเขตร้อน");
   });
@@ -154,7 +155,7 @@ describe("board executive parser", () => {
       {
         trigger: "weeradet",
         thaiName: "ดร. วีรเดช ชีวาพัฒนานุวงศ์",
-        englishName: "Dr. Weeradet Cheevapattananuwong",
+        englishName: "Dr. Weeradej Cheewapattananuwong",
         thaiText: "มหาวิทยาลัยฮอกไกโด",
       },
       {

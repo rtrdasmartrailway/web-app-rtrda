@@ -6,6 +6,12 @@ const PROCUREMENT_PLAN_PATH = "/จัดซื้อจัดจ้าง/แ�
 const PROCUREMENT_PLAN_YEAR = "ปี 2569";
 const PROCUREMENT_PLAN_ROWS_2570 = [
   {
+    date: "9 ธันวาคม 2569",
+    project:
+      "จ้างที่ปรึกษาพัฒนาบุคลากรแกนกลางด้านพัฒนางานเชื่อมรถไฟสากล EN 15085 ระดับ International Welding Engineering (IWE)",
+    href: "/procurement-documents/procurement-plan-2570-20261209.pdf",
+  },
+  {
     date: "2 ธันวาคม 2569",
     project: "เผยแพร่แผนการจัดซื้อจัดจ้าง ประจำปีงบประมาณ พ.ศ. 2570",
     href: "/procurement-documents/procurement-plan-2570-20261202.pdf",
@@ -103,7 +109,7 @@ export function applyProcurementPlanOverride(record: WpContentRecord): WpContent
         $(element).find("summary").first().text().trim().includes("ปี 2570"),
       )
       .first();
-    for (const { date, project, href } of PROCUREMENT_PLAN_ROWS_2570) {
+    for (const { date, project, href } of [...PROCUREMENT_PLAN_ROWS_2570].reverse()) {
       const existingRow = year2570
         .find("tbody tr")
         .filter((_, row) => $(row).find("td").eq(1).text().trim() === date)

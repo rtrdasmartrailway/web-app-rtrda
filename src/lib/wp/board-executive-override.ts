@@ -59,12 +59,15 @@ const VEERACHAI_ROLE =
   "กรรมการ<br>ผู้ว่าการ สถาบันวิจัยวิทยาศาสตร์และเทคโนโลยีแห่งประเทศไทย";
 const ENGLISH_BOARD_MEMBER_NAMES = new Set([
   "Darun Saengshine",
+  "Daroon Saengchai",
   "Chanchao Chaiyanukij",
   "Asst. Prof. Pisit Saeng-Xuto",
   "Dr. Weeradet Cheevapattananuwong",
+  "Dr. Weeradej Cheewapattananuwong",
   "Watcharachan Sirisuwannatash",
   "Dr. Pichet Kunadhamraks",
   "Anan Pho Nimdaeng",
+  "Anan Phonimdaeng",
   "Pattanaphong Phongsupatsamit",
   "Pattanaphong Phongnsupatsamit",
   "Asst. Prof. Dr. Veerachai Archan",
@@ -76,12 +79,14 @@ const BOARD_CARD_ORDER = new Map([
   ["Thavorn Chalassathien", 2],
   ["ดรุณ แสงฉาย", 3],
   ["Darun Saengshine", 3],
+  ["Daroon Saengchai", 3],
   ["ชาญเชาวน์ ไชยานุกิจ", 4],
   ["Chanchao Chaiyanukij", 4],
   ["ผศ. พิศิษฐ์ แสง-ชูโต", 5],
   ["Asst. Prof. Pisit Saeng-Xuto", 5],
   ["ดร. วีรเดช ชีวาพัฒนานุวงศ์", 6],
   ["Dr. Weeradet Cheevapattananuwong", 6],
+  ["Dr. Weeradej Cheewapattananuwong", 6],
   ["วัชรชาญ สิริสุวรรณทัศน์", 7],
   ["Watcharachan Sirisuwannatash", 7],
   ["ดร. พิเชฐ คุณาธรรมรักษ์", 8],
@@ -89,6 +94,7 @@ const BOARD_CARD_ORDER = new Map([
   [ANAN_THAI_NAME, 9],
   ["นายอนันต์ โพธิ์นิ่มแดง", 9],
   ["Anan Pho Nimdaeng", 9],
+  ["Anan Phonimdaeng", 9],
   ["พัฒนพงษ์ พงศ์ศุภสมิทธิ์", 10],
   ["Pattanaphong Phongsupatsamit", 10],
   ["Pattanaphong Phongnsupatsamit", 10],
@@ -334,11 +340,14 @@ function rewriteEnglishBoardColumn($: cheerio.CheerioAPI, element: AnyNode): boo
   const heading = compactText(column.find("h4").first().text());
   const role = compactText(column.find("h5").first().text());
   const nameTranslations = new Map([
+    ["Darun Saengshine", "Daroon Saengchai"],
+    ["Dr. Weeradet Cheevapattananuwong", "Dr. Weeradej Cheewapattananuwong"],
+    ["Anan Pho Nimdaeng", "Anan Phonimdaeng"],
     ["ชาญเชาวน์ ไชยานุกิจ", "Chanchao Chaiyanukij"],
     ["ถาวร ชลัษเฐียร", "Thavorn Chalassathien"],
-    [ANAN_THAI_NAME, "Anan Pho Nimdaeng"],
-    ["นายอนันต์ โพธิ์นิ่มแดง", "Anan Pho Nimdaeng"],
-    ["ดร. วีรเดช ชีวาพัฒนานุวงศ์", "Dr. Weeradet Cheevapattananuwong"],
+    [ANAN_THAI_NAME, "Anan Phonimdaeng"],
+    ["นายอนันต์ โพธิ์นิ่มแดง", "Anan Phonimdaeng"],
+    ["ดร. วีรเดช ชีวาพัฒนานุวงศ์", "Dr. Weeradej Cheewapattananuwong"],
     [VEERACHAI_NAME, "Asst. Prof. Dr. Veerachai Archan"],
     ["วัชรชาญ สิริสุวรรณทัศน์", "Watcharachan Sirisuwannatash"],
     [
@@ -508,10 +517,10 @@ function rewriteRailwayRepresentativeColumn(
   column
     .find("h4")
     .first()
-    .text(language === "en" ? "Anan Pho Nimdaeng" : ANAN_THAI_NAME);
+    .text(language === "en" ? "Anan Phonimdaeng" : ANAN_THAI_NAME);
   const image = column.find("img").first();
   image.attr("src", ANAN_IMAGE_SRC);
-  image.attr("alt", language === "en" ? "Anan Pho Nimdaeng" : ANAN_THAI_NAME);
+  image.attr("alt", language === "en" ? "Anan Phonimdaeng" : ANAN_THAI_NAME);
   image.removeAttr("srcset");
   image.removeAttr("sizes");
   const role = column.find("h5").first();
@@ -531,9 +540,12 @@ function rewriteAnanColumn(
 ): boolean {
   const column = $(element);
   if (
-    !new Set([ANAN_THAI_NAME, "นายอนันต์ โพธิ์นิ่มแดง", "Anan Pho Nimdaeng"]).has(
-      compactText(column.find("h4").first().text()),
-    )
+    !new Set([
+      ANAN_THAI_NAME,
+      "นายอนันต์ โพธิ์นิ่มแดง",
+      "Anan Pho Nimdaeng",
+      "Anan Phonimdaeng",
+    ]).has(compactText(column.find("h4").first().text()))
   ) {
     return false;
   }
@@ -541,10 +553,10 @@ function rewriteAnanColumn(
   column
     .find("h4")
     .first()
-    .text(language === "en" ? "Anan Pho Nimdaeng" : ANAN_THAI_NAME);
+    .text(language === "en" ? "Anan Phonimdaeng" : ANAN_THAI_NAME);
   const image = column.find("img").first();
   image.attr("src", ANAN_IMAGE_SRC);
-  image.attr("alt", language === "en" ? "Anan Pho Nimdaeng" : ANAN_THAI_NAME);
+  image.attr("alt", language === "en" ? "Anan Phonimdaeng" : ANAN_THAI_NAME);
   image.removeAttr("srcset");
   image.removeAttr("sizes");
   const role = column.find("h5").first();
@@ -629,9 +641,11 @@ function addWeeradetColumn(
   language: WpContentRecord["language"],
 ): boolean {
   const existing = $(".lightweight-accordion .wp-block-column h4").filter((_, heading) =>
-    new Set(["ดร. วีรเดช ชีวาพัฒนานุวงศ์", "Dr. Weeradet Cheevapattananuwong"]).has(
-      compactText($(heading).text()),
-    ),
+    new Set([
+      "ดร. วีรเดช ชีวาพัฒนานุวงศ์",
+      "Dr. Weeradet Cheevapattananuwong",
+      "Dr. Weeradej Cheewapattananuwong",
+    ]).has(compactText($(heading).text())),
   );
   if (existing.length > 0) {
     return false;
@@ -639,9 +653,12 @@ function addWeeradetColumn(
 
   const column = $(element);
   if (
-    !new Set([ANAN_THAI_NAME, "นายอนันต์ โพธิ์นิ่มแดง", "Anan Pho Nimdaeng"]).has(
-      compactText(column.find("h4").first().text()),
-    )
+    !new Set([
+      ANAN_THAI_NAME,
+      "นายอนันต์ โพธิ์นิ่มแดง",
+      "Anan Pho Nimdaeng",
+      "Anan Phonimdaeng",
+    ]).has(compactText(column.find("h4").first().text()))
   ) {
     return false;
   }
@@ -651,7 +668,7 @@ function addWeeradetColumn(
     .first()
     .text(
       language === "en"
-        ? "Dr. Weeradet Cheevapattananuwong"
+        ? "Dr. Weeradej Cheewapattananuwong"
         : "ดร. วีรเดช ชีวาพัฒนานุวงศ์",
     );
   clone
@@ -663,7 +680,7 @@ function addWeeradetColumn(
   image.attr("src", WEERADET_IMAGE_SRC);
   image.attr(
     "alt",
-    language === "en" ? "Dr. Weeradet Cheevapattananuwong" : "ดร. วีรเดช ชีวาพัฒนานุวงศ์",
+    language === "en" ? "Dr. Weeradej Cheewapattananuwong" : "ดร. วีรเดช ชีวาพัฒนานุวงศ์",
   );
   image.removeAttr("srcset");
   image.removeAttr("sizes");
@@ -690,8 +707,10 @@ function addVeerachaiColumn(
       ANAN_THAI_NAME,
       "นายอนันต์ โพธิ์นิ่มแดง",
       "Anan Pho Nimdaeng",
+      "Anan Phonimdaeng",
       "ดร. วีรเดช ชีวาพัฒนานุวงศ์",
       "Dr. Weeradet Cheevapattananuwong",
+      "Dr. Weeradej Cheewapattananuwong",
     ]).has(compactText($(element).find("h4").first().text())),
   );
   if (!source) {
@@ -728,9 +747,11 @@ function addVeerachaiColumn(
   });
   const weeradetColumn = $(".lightweight-accordion .wp-block-column").filter(
     (_, element) =>
-      new Set(["ดร. วีรเดช ชีวาพัฒนานุวงศ์", "Dr. Weeradet Cheevapattananuwong"]).has(
-        compactText($(element).find("h4").first().text()),
-      ),
+      new Set([
+        "ดร. วีรเดช ชีวาพัฒนานุวงศ์",
+        "Dr. Weeradet Cheevapattananuwong",
+        "Dr. Weeradej Cheewapattananuwong",
+      ]).has(compactText($(element).find("h4").first().text())),
   );
   (weeradetColumn.length > 0 ? weeradetColumn.first() : column).after(clone);
   return true;
