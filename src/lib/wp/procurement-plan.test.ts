@@ -61,7 +61,7 @@ describe("applyProcurementPlanOverride", () => {
     const accordion = $(".lightweight-accordion").first();
     expect(accordion.find("summary").text()).toContain("ปี 2570");
     const rows = accordion.find("tbody tr");
-    expect(rows).toHaveLength(4);
+    expect(rows).toHaveLength(5);
     expect(
       rows
         .first()
@@ -102,19 +102,35 @@ describe("applyProcurementPlanOverride", () => {
         .get(),
     ).toEqual([
       "3",
+      "1 ธันวาคม 2569",
+      "จ้างที่ปรึกษาโครงการวิจัยและพัฒนาระบบติดตามและประเมินสภาพโครงสร้างทางยกระดับรถไฟ",
+      "เผยแพร่ขึ้นเว็บ",
+      "PDF",
+    ]);
+    expect(rows.eq(2).find("a").attr("href")).toBe(
+      "/procurement-documents/procurement-plan-2570-20261201.pdf",
+    );
+    expect(
+      rows
+        .eq(3)
+        .find("td")
+        .map((_, cell) => $(cell).text().trim())
+        .get(),
+    ).toEqual([
+      "4",
       "23 พฤศจิกายน 2569",
       "เช่ารถยนต์ไฟฟ้า จำนวน 1 คัน",
       "เผยแพร่ขึ้นเว็บ",
       "PDF",
     ]);
-    expect(rows.eq(2).find("a").attr("href")).toBe(
+    expect(rows.eq(3).find("a").attr("href")).toBe(
       "/procurement-documents/procurement-plan-2570-25691123.pdf",
     );
-    expect(rows.eq(3).find("td").eq(1).text().trim()).toBe("30 ตุลาคม 2569");
-    expect(rows.eq(3).find("td").eq(2).text().trim()).toBe(
+    expect(rows.eq(4).find("td").eq(1).text().trim()).toBe("30 ตุลาคม 2569");
+    expect(rows.eq(4).find("td").eq(2).text().trim()).toBe(
       "เช่าพื้นที่อาคารสถานที่สำนักงานสถาบันวิจัยและพัฒนาเทคโนโลยีระบบราง(องค์การมหาชน)",
     );
-    expect(rows.eq(3).find("a").attr("href")).toBe(
+    expect(rows.eq(4).find("a").attr("href")).toBe(
       "/procurement-documents/procurement-plan-2570-25691030.pdf",
     );
   });
@@ -136,7 +152,7 @@ describe("applyProcurementPlanOverride", () => {
     const updated$ = cheerio.load(updated.contentHtml, null, false);
     const rows = updated$(".lightweight-accordion").first().find("tbody tr");
 
-    expect(rows).toHaveLength(4);
+    expect(rows).toHaveLength(5);
     expect(rows.eq(0).find("td").eq(1).text().trim()).toBe("9 ธันวาคม 2569");
     expect(rows.eq(0).find("td").eq(2).text().trim()).toBe(
       "จ้างที่ปรึกษาพัฒนาบุคลากรแกนกลางด้านพัฒนางานเชื่อมรถไฟสากล EN 15085 ระดับ International Welding Engineering (IWE)",
@@ -148,12 +164,19 @@ describe("applyProcurementPlanOverride", () => {
     expect(rows.eq(1).find("a").attr("href")).toBe(
       "/procurement-documents/procurement-plan-2570-20261202.pdf",
     );
-    expect(rows.eq(2).find("td").eq(2).text().trim()).toBe("เช่ารถยนต์ไฟฟ้า จำนวน 1 คัน");
-    expect(rows.eq(2).find("a").attr("href")).toBe("/november.pdf");
-    expect(rows.eq(3).find("td").eq(2).text().trim()).toBe(
+    expect(rows.eq(2).find("td").eq(1).text().trim()).toBe("1 ธันวาคม 2569");
+    expect(rows.eq(2).find("td").eq(2).text().trim()).toBe(
+      "จ้างที่ปรึกษาโครงการวิจัยและพัฒนาระบบติดตามและประเมินสภาพโครงสร้างทางยกระดับรถไฟ",
+    );
+    expect(rows.eq(2).find("a").attr("href")).toBe(
+      "/procurement-documents/procurement-plan-2570-20261201.pdf",
+    );
+    expect(rows.eq(3).find("td").eq(2).text().trim()).toBe("เช่ารถยนต์ไฟฟ้า จำนวน 1 คัน");
+    expect(rows.eq(3).find("a").attr("href")).toBe("/november.pdf");
+    expect(rows.eq(4).find("td").eq(2).text().trim()).toBe(
       "เช่าพื้นที่อาคารสถานที่สำนักงานสถาบันวิจัยและพัฒนาเทคโนโลยีระบบราง(องค์การมหาชน)",
     );
-    expect(rows.eq(3).find("a").attr("href")).toBe("/october.pdf");
+    expect(rows.eq(4).find("a").attr("href")).toBe("/october.pdf");
     expect(applyProcurementPlanOverride(updated)).toBe(updated);
   });
 
