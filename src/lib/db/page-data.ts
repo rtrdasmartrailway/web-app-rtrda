@@ -49,6 +49,7 @@ import { CERTIFICATION_LABEL, certificationPages } from "@/lib/wp/certification"
 import { applyProcurementPlanOverride } from "@/lib/wp/procurement-plan";
 import { applyProcurementTableOverrides } from "@/lib/wp/procurement-table-overrides";
 import { applyProcurementWinnerOverride } from "@/lib/wp/procurement-winner";
+import { applyAnnualWorkReportOverride } from "@/lib/wp/annual-work-report";
 import {
   applyPublicHearingDocumentsOverride,
   isPublicHearingPath,
@@ -490,8 +491,10 @@ export const getPageData = cache(async (path: string): Promise<PageData | null> 
       ),
     ),
   );
-  const overriddenRecord = applyProcurementTableOverrides(
-    applyProcurementWinnerOverride(applyPublicHearingDocumentsOverride(record)),
+  const overriddenRecord = applyAnnualWorkReportOverride(
+    applyProcurementTableOverrides(
+      applyProcurementWinnerOverride(applyPublicHearingDocumentsOverride(record)),
+    ),
   );
   const recordWithJobApplicationOverride =
     applyJobApplicationNoticeOverride(overriddenRecord);
