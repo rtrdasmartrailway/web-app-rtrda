@@ -55,13 +55,13 @@ function firstColumnValues(html: string, accordionIndex: number): string[] {
 }
 
 describe("applyProcurementPlanOverride", () => {
-  it("shows the 23 November and 30 October announcements with their project titles", () => {
+  it("adds the 2 December announcement while keeping the existing plan rows", () => {
     const updated = applyProcurementPlanOverride(record({}));
     const $ = cheerio.load(updated.contentHtml, null, false);
     const accordion = $(".lightweight-accordion").first();
     expect(accordion.find("summary").text()).toContain("ปี 2570");
     const rows = accordion.find("tbody tr");
-    expect(rows).toHaveLength(2);
+    expect(rows).toHaveLength(3);
     expect(
       rows
         .first()
@@ -70,19 +70,35 @@ describe("applyProcurementPlanOverride", () => {
         .get(),
     ).toEqual([
       "1",
+      "2 ธันวาคม 2569",
+      "เผยแพร่แผนการจัดซื้อจัดจ้าง ประจำปีงบประมาณ พ.ศ. 2570",
+      "เผยแพร่ขึ้นเว็บ",
+      "PDF",
+    ]);
+    expect(rows.first().find("a").attr("href")).toBe(
+      "/procurement-documents/procurement-plan-2570-20261202.pdf",
+    );
+    expect(
+      rows
+        .eq(1)
+        .find("td")
+        .map((_, cell) => $(cell).text().trim())
+        .get(),
+    ).toEqual([
+      "2",
       "23 พฤศจิกายน 2569",
       "เช่ารถยนต์ไฟฟ้า จำนวน 1 คัน",
       "เผยแพร่ขึ้นเว็บ",
       "PDF",
     ]);
-    expect(rows.first().find("a").attr("href")).toBe(
+    expect(rows.eq(1).find("a").attr("href")).toBe(
       "/procurement-documents/procurement-plan-2570-25691123.pdf",
     );
-    expect(rows.eq(1).find("td").eq(1).text().trim()).toBe("30 ตุลาคม 2569");
-    expect(rows.eq(1).find("td").eq(2).text().trim()).toBe(
+    expect(rows.eq(2).find("td").eq(1).text().trim()).toBe("30 ตุลาคม 2569");
+    expect(rows.eq(2).find("td").eq(2).text().trim()).toBe(
       "เช่าพื้นที่อาคารสถานที่สำนักงานสถาบันวิจัยและพัฒนาเทคโนโลยีระบบราง(องค์การมหาชน)",
     );
-    expect(rows.eq(1).find("a").attr("href")).toBe(
+    expect(rows.eq(2).find("a").attr("href")).toBe(
       "/procurement-documents/procurement-plan-2570-25691030.pdf",
     );
   });
@@ -104,12 +120,20 @@ describe("applyProcurementPlanOverride", () => {
     const updated$ = cheerio.load(updated.contentHtml, null, false);
     const rows = updated$(".lightweight-accordion").first().find("tbody tr");
 
-    expect(rows.eq(0).find("td").eq(2).text().trim()).toBe("เช่ารถยนต์ไฟฟ้า จำนวน 1 คัน");
-    expect(rows.eq(0).find("a").attr("href")).toBe("/november.pdf");
-    expect(rows.eq(1).find("td").eq(2).text().trim()).toBe(
+    expect(rows).toHaveLength(3);
+    expect(rows.eq(0).find("td").eq(1).text().trim()).toBe("2 ธันวาคม 2569");
+    expect(rows.eq(0).find("td").eq(2).text().trim()).toBe(
+      "เผยแพร่แผนการจัดซื้อจัดจ้าง ประจำปีงบประมาณ พ.ศ. 2570",
+    );
+    expect(rows.eq(0).find("a").attr("href")).toBe(
+      "/procurement-documents/procurement-plan-2570-20261202.pdf",
+    );
+    expect(rows.eq(1).find("td").eq(2).text().trim()).toBe("เช่ารถยนต์ไฟฟ้า จำนวน 1 คัน");
+    expect(rows.eq(1).find("a").attr("href")).toBe("/november.pdf");
+    expect(rows.eq(2).find("td").eq(2).text().trim()).toBe(
       "เช่าพื้นที่อาคารสถานที่สำนักงานสถาบันวิจัยและพัฒนาเทคโนโลยีระบบราง(องค์การมหาชน)",
     );
-    expect(rows.eq(1).find("a").attr("href")).toBe("/october.pdf");
+    expect(rows.eq(2).find("a").attr("href")).toBe("/october.pdf");
     expect(applyProcurementPlanOverride(updated)).toBe(updated);
   });
 
