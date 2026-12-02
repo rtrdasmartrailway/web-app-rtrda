@@ -75,6 +75,15 @@ const cancelWinnerRows: TableRowSpec[] = [
 
 const summaryRows: TableRowSpec[] = [
   {
+    matchText: "2 ธันวาคม 2569 สรุปผลการดำเนินการจัดซื้อจัดจ้างในรอบเดือน พฤศจิกายน 2569",
+    cells: [
+      "2 ธันวาคม 2569",
+      "สรุปผลการดำเนินการจัดซื้อจัดจ้างในรอบเดือน พฤศจิกายน 2569",
+      PUBLISHED_STATUS,
+    ],
+    href: "/procurement-documents/procurement-summary-november-2569-20261202.pdf",
+  },
+  {
     matchText: "9 พฤศจิกายน 2569 สรุปผลการดำเนินการจัดซื้อจัดจ้างในรอบเดือน ตุลาคม 2569",
     cells: [
       "9 พฤศจิกายน 2569",
@@ -729,6 +738,8 @@ function applyProcurementSummaryRows(record: WpContentRecord): WpContentRecord {
     changed = true;
   }
   changed = upsertRows($, previousYear, previousRows) || changed;
+  changed = sortRowsByThaiDateDescending($, previousYear) || changed;
+  changed = renumberRows($, previousYear) || changed;
   const current = currentYear
     .find("tr")
     .filter(
