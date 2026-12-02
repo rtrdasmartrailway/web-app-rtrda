@@ -329,7 +329,7 @@ describe("applyProcurementTableOverrides", () => {
     expect(applyProcurementTableOverrides(updated).contentHtml).toBe(updated.contentHtml);
   });
 
-  it("places the October summary in 2570 and keeps older summaries in 2569", () => {
+  it("adds the November summary in 2570 and preserves the October summary there", () => {
     const source = record(
       "/จัดซื้อจัดจ้าง/ประกาศจดซอจดจางตามแบบส",
       yearTableHtml(
@@ -341,8 +341,15 @@ describe("applyProcurementTableOverrides", () => {
     const currentRows = rowsForYear(updated.contentHtml, "ปี 2570");
 
     expect(updatedRows.map((row) => row[0])).toEqual(["1", "2", "3", "4", "5", "6"]);
-    expect(currentRows).toHaveLength(1);
-    expect(currentRows[0]?.slice(1, 4)).toEqual([
+    expect(currentRows).toHaveLength(2);
+    expect(currentRows[0]?.slice(0, 4)).toEqual([
+      "1",
+      "2 ธันวาคม 2569",
+      "สรุปผลการดำเนินการจัดซื้อจัดจ้างในรอบเดือน พฤศจิกายน 2569",
+      "เผยแพร่ขึ้นเว็บ",
+    ]);
+    expect(currentRows[1]?.slice(0, 4)).toEqual([
+      "2",
       "9 พฤศจิกายน 2569",
       "สรุปผลการดำเนินการจัดซื้อจัดจ้างในรอบเดือน ตุลาคม 2569",
       "เผยแพร่ขึ้นเว็บ",
@@ -363,6 +370,9 @@ describe("applyProcurementTableOverrides", () => {
     expect(updatedRows[4]?.[1]).toBe("11 มิถุนายน 2569");
     expect(updatedRows[5]?.[1]).toBe("14 พฤษภาคม 2569");
     expect(applyProcurementTableOverrides(updated).contentHtml).toBe(updated.contentHtml);
+    expect(applyProcurementTableOverrides(source).contentHtml).toContain(
+      "/procurement-documents/procurement-summary-november-2569-20261202.pdf",
+    );
     expect(applyProcurementTableOverrides(source).contentHtml).toContain(
       "/procurement-documents/procurement-summary-october-2569-20261109.pdf",
     );

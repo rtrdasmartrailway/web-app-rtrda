@@ -6,6 +6,11 @@ const PROCUREMENT_PLAN_PATH = "/จัดซื้อจัดจ้าง/แ�
 const PROCUREMENT_PLAN_YEAR = "ปี 2569";
 const PROCUREMENT_PLAN_ROWS_2570 = [
   {
+    date: "2 ธันวาคม 2569",
+    project: "เผยแพร่แผนการจัดซื้อจัดจ้าง ประจำปีงบประมาณ พ.ศ. 2570",
+    href: "/procurement-documents/procurement-plan-2570-20261202.pdf",
+  },
+  {
     date: "23 พฤศจิกายน 2569",
     project: "เช่ารถยนต์ไฟฟ้า จำนวน 1 คัน",
     href: "/procurement-documents/procurement-plan-2570-25691123.pdf",
@@ -98,11 +103,29 @@ export function applyProcurementPlanOverride(record: WpContentRecord): WpContent
         $(element).find("summary").first().text().trim().includes("ปี 2570"),
       )
       .first();
-    for (const { date, project } of PROCUREMENT_PLAN_ROWS_2570) {
+    for (const { date, project, href } of PROCUREMENT_PLAN_ROWS_2570) {
       const existingRow = year2570
         .find("tbody tr")
         .filter((_, row) => $(row).find("td").eq(1).text().trim() === date)
         .first();
+      if (existingRow.length === 0) {
+        const row = $("<tr></tr>");
+        for (const value of ["", date, project, "เผยแพร่ขึ้นเว็บ"]) {
+          row.append($("<td></td>").text(value));
+        }
+        row.append(
+          $("<td></td>").append(
+            $("<a></a>")
+              .attr("href", href)
+              .attr("target", "_blank")
+              .attr("rel", "noreferrer noopener")
+              .text("PDF"),
+          ),
+        );
+        year2570.find("tbody tr").first().before(row);
+        changed = true;
+        continue;
+      }
       const projectCell = existingRow.find("td").eq(2);
       if (projectCell.length > 0 && projectCell.text().trim() !== project) {
         projectCell.text(project);
