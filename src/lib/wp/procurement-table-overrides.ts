@@ -724,14 +724,20 @@ function applyProcurementSummaryRows(record: WpContentRecord): WpContentRecord {
 
   const hasYear2570 = findYearTable($, YEAR_2570).length > 0;
   const currentYear = ensureYearTable($, YEAR_2570);
-  const [latest, ...previousRows] = summaryRows;
+  const [latest, ...currentYearRows] = summaryRows;
+  const previousRows = currentYearRows.slice(1);
+  const rowsForCurrentYear = [latest, currentYearRows[0]].filter(
+    (row): row is TableRowSpec => row !== undefined,
+  );
   let changed = !hasYear2570;
   const misplaced = previousYear
     .find("tr")
-    .filter(
-      (_, row) =>
-        $(row).find("td").eq(1).text().trim() === latest.cells[0] &&
-        $(row).find("td").eq(2).text().trim() === latest.cells[1],
+    .filter((_, row) =>
+      rowsForCurrentYear.some(
+        (spec) =>
+          $(row).find("td").eq(1).text().trim() === spec.cells[0] &&
+          $(row).find("td").eq(2).text().trim() === spec.cells[1],
+      ),
     );
   if (misplaced.length) {
     misplaced.remove();
@@ -740,22 +746,9 @@ function applyProcurementSummaryRows(record: WpContentRecord): WpContentRecord {
   changed = upsertRows($, previousYear, previousRows) || changed;
   changed = sortRowsByThaiDateDescending($, previousYear) || changed;
   changed = renumberRows($, previousYear) || changed;
-  const current = currentYear
-    .find("tr")
-    .filter(
-      (_, row) =>
-        $(row).find("td").eq(1).text().trim() === latest.cells[0] &&
-        $(row).find("td").eq(2).text().trim() === latest.cells[1],
-    );
-  if (current.length) {
-    if (current.find("td").last().find("a").attr("href") !== latest.href) {
-      current.find("td").last().find("a").attr("href", latest.href);
-      changed = true;
-    }
-    changed = renumberRows($, currentYear) || changed;
-  } else {
-    changed = upsertRows($, currentYear, [latest]) || changed;
-  }
+  changed = upsertRows($, currentYear, rowsForCurrentYear) || changed;
+  changed = sortRowsByThaiDateDescending($, currentYear) || changed;
+  changed = renumberRows($, currentYear) || changed;
   return changed ? { ...record, contentHtml: $.html() } : record;
 }
 
