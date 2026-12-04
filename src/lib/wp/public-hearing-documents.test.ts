@@ -32,14 +32,14 @@ describe("public hearing document cards", () => {
   it("renders four ordered draft cards using the standard knowledge grid", async () => {
     const updated = applyPublicHearingDocumentsOverride(record({}));
     const sanitizedHtml = sanitizeContentHtml(updated.contentHtml);
-    const groups = buildKnowledgeDocumentGroups(sanitizedHtml);
+    const groups = buildKnowledgeDocumentGroups(sanitizedHtml, { maxColumns: 3 });
     const targets = await buildPdfReaderTargets(sanitizedHtml, {
       resolveDownload: async () => null,
       resolveFlipbookPdf: async () => null,
     });
 
     expect(groups).toHaveLength(1);
-    expect(groups[0]).toMatchObject({ title: "2569", open: false });
+    expect(groups[0]).toMatchObject({ title: "2569", open: false, maxColumns: 3 });
     expect(groups[0].compact).not.toBe(true);
     expect(groups[0].documents).toHaveLength(4);
     expect(
