@@ -29,7 +29,7 @@ function record(overrides: Partial<WpContentRecord> = {}): WpContentRecord {
 }
 
 describe("public hearing document cards", () => {
-  it("renders three ordered draft cards using the standard knowledge grid", async () => {
+  it("renders four ordered draft cards using the standard knowledge grid", async () => {
     const updated = applyPublicHearingDocumentsOverride(record({}));
     const sanitizedHtml = sanitizeContentHtml(updated.contentHtml);
     const groups = buildKnowledgeDocumentGroups(sanitizedHtml);
@@ -41,7 +41,7 @@ describe("public hearing document cards", () => {
     expect(groups).toHaveLength(1);
     expect(groups[0]).toMatchObject({ title: "2569", open: false });
     expect(groups[0].compact).not.toBe(true);
-    expect(groups[0].documents).toHaveLength(3);
+    expect(groups[0].documents).toHaveLength(4);
     expect(
       groups[0].documents.map(
         ({ title, description, coverImage, previewHref, downloadHref }) => ({
@@ -53,9 +53,9 @@ describe("public hearing document cards", () => {
         }),
       ),
     ).toEqual(
-      PUBLIC_HEARING_DOCUMENTS.map(({ code, title, href, coverImage }) => ({
+      PUBLIC_HEARING_DOCUMENTS.map(({ code, title, description, href, coverImage }) => ({
         title: `(ร่าง) ${code}`,
-        description: `(ร่าง) ${title}`,
+        description: description ?? `(ร่าง) ${title}`,
         coverImage,
         previewHref: href,
         downloadHref: href,
