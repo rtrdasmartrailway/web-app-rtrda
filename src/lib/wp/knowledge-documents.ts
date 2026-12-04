@@ -7,7 +7,6 @@ export interface KnowledgeDocument {
   description: string;
   coverImage: string | null;
   coverAlt: string;
-  hidePreviewAction?: boolean;
   previewHref: string | null;
   downloadHref: string | null;
   hasUsableTarget: boolean;
@@ -264,7 +263,6 @@ function buildDocumentFromColumn(
     description: descriptionFromColumn($, $column, title),
     coverImage: cover.src,
     coverAlt: cover.alt,
-    ...($column.hasClass("hide-preview-action") ? { hidePreviewAction: true } : {}),
     previewHref,
     downloadHref: finalDownloadHref,
     hasUsableTarget: Boolean(previewHref || finalDownloadHref),

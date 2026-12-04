@@ -11,7 +11,6 @@ type PublicHearingDocument = {
   href: string;
   coverImage: string;
   description?: string;
-  showReadMore?: boolean;
 };
 
 export const PUBLIC_HEARING_DOCUMENTS: readonly PublicHearingDocument[] = [
@@ -37,7 +36,6 @@ export const PUBLIC_HEARING_DOCUMENTS: readonly PublicHearingDocument[] = [
     code: "สทร. RS-6011:2569",
     title: "มาตรฐานงานเชื่อมโครงแคร่รถไฟและส่วนประกอบที่ใช้การเชื่อม",
     description: "(ร่าง) มาตรฐานงานเชื่อมโครงแคร่รถไฟและส่วนประกอบที่ใช้การเชื่อม",
-    showReadMore: false,
     href: "/public-hearing-documents/rs-6011-2569-bogie-welding.pdf",
     coverImage: "/public-hearing-documents/rs-6011-2569-bogie-welding.png",
   },
@@ -73,14 +71,7 @@ export function applyPublicHearingDocumentsOverride(
   if (hasAllCards) return record;
 
   columns.empty();
-  for (const {
-    code,
-    title,
-    description,
-    showReadMore,
-    href,
-    coverImage,
-  } of PUBLIC_HEARING_DOCUMENTS) {
+  for (const { code, title, description, href, coverImage } of PUBLIC_HEARING_DOCUMENTS) {
     const card = $('<div class="wp-block-column"></div>');
     card.append(
       $("<figure></figure>").append(
@@ -91,15 +82,11 @@ export function applyPublicHearingDocumentsOverride(
     );
     card.append($(`<h6></h6>`).text(`(ร่าง) ${code}`));
     card.append($(`<p></p>`).text(description ?? `(ร่าง) ${title}`));
-    if (showReadMore !== false) {
-      card.append(
-        $('<div class="wp-block-button detail-btn"></div>').append(
-          $("<a></a>").attr("href", href).text("อ่านเพิ่มเติม"),
-        ),
-      );
-    } else {
-      card.addClass("hide-preview-action");
-    }
+    card.append(
+      $('<div class="wp-block-button detail-btn"></div>').append(
+        $("<a></a>").attr("href", href).text("อ่านเพิ่มเติม"),
+      ),
+    );
     card.append(
       $("<p></p>").append(
         $("<a></a>")

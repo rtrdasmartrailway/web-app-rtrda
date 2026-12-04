@@ -45,7 +45,7 @@ describe("public hearing document cards", () => {
     expect(groups[0].documents[3].description).toBe(
       "(ร่าง) มาตรฐานงานเชื่อมโครงแคร่รถไฟและส่วนประกอบที่ใช้การเชื่อม",
     );
-    expect(groups[0].documents[3].hidePreviewAction).toBe(true);
+    expect(updated.contentHtml.match(/อ่านเพิ่มเติม/g)).toHaveLength(4);
     expect(
       groups[0].documents.map(
         ({ title, description, coverImage, previewHref, downloadHref }) => ({
@@ -70,11 +70,11 @@ describe("public hearing document cards", () => {
     );
     expect(updated.contentHtml).not.toContain("SS-1001");
     expect(targets).toEqual(
-      PUBLIC_HEARING_DOCUMENTS.map(({ href, showReadMore }) => ({
+      PUBLIC_HEARING_DOCUMENTS.map(({ href }) => ({
         sourceHref: href,
         inlineHref: `${href}?inline=1`,
         downloadHref: href,
-        title: showReadMore === false ? "ดาวน์โหลดไฟล์" : "อ่านเพิ่มเติม",
+        title: "อ่านเพิ่มเติม",
         kind: "upload",
       })),
     );
