@@ -36,7 +36,7 @@ export const PUBLIC_HEARING_DOCUMENTS: readonly PublicHearingDocument[] = [
     code: "สทร. RS-6011:2569",
     title: "มาตรฐานงานเชื่อมโครงแคร่รถไฟและส่วนประกอบที่ใช้การเชื่อม",
     description:
-      "มาตรฐานงานเชื่อมโครงแคร่รถไฟและส่วนประกอบที่ใช้การเชื่อม Standard for Welding of Bogie Frame and Welded Components",
+      "(ร่าง) มาตรฐานงานเชื่อมโครงแคร่รถไฟและส่วนประกอบที่ใช้การเชื่อม Standard for Welding of Bogie Frame and Welded Components",
     href: "/public-hearing-documents/rs-6011-2569-bogie-welding.pdf",
     coverImage: "/public-hearing-documents/rs-6011-2569-bogie-welding.png",
   },

@@ -42,6 +42,9 @@ describe("public hearing document cards", () => {
     expect(groups[0]).toMatchObject({ title: "2569", open: false, maxColumns: 3 });
     expect(groups[0].compact).not.toBe(true);
     expect(groups[0].documents).toHaveLength(4);
+    expect(groups[0].documents[3].description).toBe(
+      "(ร่าง) มาตรฐานงานเชื่อมโครงแคร่รถไฟและส่วนประกอบที่ใช้การเชื่อม Standard for Welding of Bogie Frame and Welded Components",
+    );
     expect(
       groups[0].documents.map(
         ({ title, description, coverImage, previewHref, downloadHref }) => ({
