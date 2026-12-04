@@ -43,8 +43,9 @@ describe("public hearing document cards", () => {
     expect(groups[0].compact).not.toBe(true);
     expect(groups[0].documents).toHaveLength(4);
     expect(groups[0].documents[3].description).toBe(
-      "(ร่าง) มาตรฐานงานเชื่อมโครงแคร่รถไฟและส่วนประกอบที่ใช้การเชื่อม Standard for Welding of Bogie Frame and Welded Components",
+      "(ร่าง) มาตรฐานงานเชื่อมโครงแคร่รถไฟและส่วนประกอบที่ใช้การเชื่อม",
     );
+    expect(groups[0].documents[3].hidePreviewAction).toBe(true);
     expect(
       groups[0].documents.map(
         ({ title, description, coverImage, previewHref, downloadHref }) => ({
@@ -69,11 +70,11 @@ describe("public hearing document cards", () => {
     );
     expect(updated.contentHtml).not.toContain("SS-1001");
     expect(targets).toEqual(
-      PUBLIC_HEARING_DOCUMENTS.map(({ href }) => ({
+      PUBLIC_HEARING_DOCUMENTS.map(({ href, showReadMore }) => ({
         sourceHref: href,
         inlineHref: `${href}?inline=1`,
         downloadHref: href,
-        title: "อ่านเพิ่มเติม",
+        title: showReadMore === false ? "ดาวน์โหลดไฟล์" : "อ่านเพิ่มเติม",
         kind: "upload",
       })),
     );

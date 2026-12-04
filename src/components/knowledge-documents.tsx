@@ -110,13 +110,15 @@ function KnowledgeDocumentCard({
       </div>
 
       <div className={styles.actions}>
-        <DocumentAction
-          href={document.previewHref}
-          disabledLabel={text.noFile}
-          protectedDocumentId={document.protectedDocumentId}
-        >
-          {text.preview}
-        </DocumentAction>
+        {!document.hidePreviewAction ? (
+          <DocumentAction
+            href={document.previewHref}
+            disabledLabel={text.noFile}
+            protectedDocumentId={document.protectedDocumentId}
+          >
+            {text.preview}
+          </DocumentAction>
+        ) : null}
         <DocumentAction
           href={document.downloadHref}
           disabledLabel={document.hasUsableTarget ? text.noDownload : text.noFile}
