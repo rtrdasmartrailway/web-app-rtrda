@@ -25,6 +25,7 @@ export interface KnowledgeDocumentGroup {
   contentHeading?: string;
   contentHeadingHref?: string;
   compact?: boolean;
+  maxColumns?: number;
   documents: KnowledgeDocument[];
   infographics?: KnowledgeInfographic[];
 }
@@ -33,6 +34,7 @@ export interface KnowledgeDocumentParseOptions {
   validDownloadIds?: Set<string>;
   excludedGroupTitles?: Set<string>;
   compact?: boolean;
+  maxColumns?: number;
 }
 
 export function isKnowledgeDocumentPath(path: string): boolean {
@@ -333,6 +335,7 @@ export function buildKnowledgeDocumentGroups(
       title,
       open: $details.attr("open") !== undefined,
       ...(options.compact ? { compact: true } : {}),
+      ...(options.maxColumns ? { maxColumns: options.maxColumns } : {}),
       documents: normalizedDocuments,
     });
   });

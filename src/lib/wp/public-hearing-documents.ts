@@ -5,7 +5,15 @@ import { normalizeRoutePath } from "./url";
 export const PUBLIC_HEARING_PATH = "/ประชาพิจารณ์";
 
 const YEAR = "2569";
-export const PUBLIC_HEARING_DOCUMENTS = [
+type PublicHearingDocument = {
+  code: string;
+  title: string;
+  href: string;
+  coverImage: string;
+  description?: string;
+};
+
+export const PUBLIC_HEARING_DOCUMENTS: readonly PublicHearingDocument[] = [
   {
     code: "สทร. RS-6005:2569",
     title: "มาตรฐานการทดสอบระบบปรับอากาศของรถไฟโดยสารทางไกล",
@@ -23,6 +31,13 @@ export const PUBLIC_HEARING_DOCUMENTS = [
     title: "มาตรฐานการทดสอบจอแสดงข้อมูลสำหรับผู้โดยสารบนตัวรถไฟ",
     href: "/public-hearing-documents/rs-6008-2569-display.pdf",
     coverImage: "/public-hearing-documents/rs-6008-2569-display.png",
+  },
+  {
+    code: "สทร. RS-6011:2569",
+    title: "มาตรฐานงานเชื่อมโครงแคร่รถไฟและส่วนประกอบที่ใช้การเชื่อม",
+    description: "(ร่าง) มาตรฐานงานเชื่อมโครงแคร่รถไฟและส่วนประกอบที่ใช้การเชื่อม",
+    href: "/public-hearing-documents/rs-6011-2569-bogie-welding.pdf",
+    coverImage: "/public-hearing-documents/rs-6011-2569-bogie-welding.png",
   },
 ] as const;
 
@@ -56,7 +71,7 @@ export function applyPublicHearingDocumentsOverride(
   if (hasAllCards) return record;
 
   columns.empty();
-  for (const { code, title, href, coverImage } of PUBLIC_HEARING_DOCUMENTS) {
+  for (const { code, title, description, href, coverImage } of PUBLIC_HEARING_DOCUMENTS) {
     const card = $('<div class="wp-block-column"></div>');
     card.append(
       $("<figure></figure>").append(
@@ -66,7 +81,7 @@ export function applyPublicHearingDocumentsOverride(
       ),
     );
     card.append($(`<h6></h6>`).text(`(ร่าง) ${code}`));
-    card.append($(`<p></p>`).text(`(ร่าง) ${title}`));
+    card.append($(`<p></p>`).text(description ?? `(ร่าง) ${title}`));
     card.append(
       $('<div class="wp-block-button detail-btn"></div>').append(
         $("<a></a>").attr("href", href).text("อ่านเพิ่มเติม"),

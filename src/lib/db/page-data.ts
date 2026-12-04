@@ -549,6 +549,7 @@ export const getPageData = cache(async (path: string): Promise<PageData | null> 
         ? applyAnnualReportDocumentOverride(
             buildKnowledgeDocumentGroups(recordWithOverrides.contentHtml, {
               validDownloadIds: new Set(downloadIds),
+              maxColumns: isPublicHearingPath(recordWithOverrides.path) ? 3 : undefined,
               excludedGroupTitles:
                 recordWithOverrides.path === "/คลังความรู้"
                   ? new Set(["มาตรฐานระบบราง สทร.", "ร่างมาตรฐานระบบราง สทร."])

@@ -188,7 +188,11 @@ export function KnowledgeDocuments({
             ) : group.documents.length > 0 ? (
               <div
                 className={
-                  group.compact ? `${styles.grid} ${styles.compactGrid}` : styles.grid
+                  group.compact
+                    ? `${styles.grid} ${styles.compactGrid}`
+                    : group.maxColumns === 3
+                      ? `${styles.grid} ${styles.threeColumnGrid}`
+                      : styles.grid
                 }
               >
                 {group.documents.map((document, index) => (
