@@ -1,3 +1,4 @@
+import { applyDeputyAnnouncement } from "./deputy-announcement.mjs";
 /**
  * One-time/idempotent seed: load the audited import manifest
  * (src/data/wp-content.json) into Postgres. Full reload — every run wipes and
@@ -180,6 +181,7 @@ async function main() {
     ]);
 
     await applyRecruitmentNoticeOverride(client);
+    await applyDeputyAnnouncement(client);
     await applyDirectorRegulationOverride(client);
 
     await client.query("COMMIT");

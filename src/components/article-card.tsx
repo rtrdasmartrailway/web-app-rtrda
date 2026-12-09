@@ -15,7 +15,13 @@ export function ArticleCard({ card }: { card: Card }) {
 
   return (
     <Link href={record.path} className="article-card">
-      <span className="article-image">
+      <span
+        className={
+          imagePath === "/intranet/icons/Logo_RTRDA-1.png"
+            ? "article-image article-image-logo"
+            : "article-image"
+        }
+      >
         <Image
           src={imagePath}
           alt=""
