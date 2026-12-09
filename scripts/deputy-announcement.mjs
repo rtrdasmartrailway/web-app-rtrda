@@ -2,7 +2,9 @@ const title =
   "ประกาศ สทร เรื่องการรับสมัครบุคคลเพื่อสรรหาและคัดเลือกเป็นผู้ดำรงตำแหน่งรองผู้อำนวยการ";
 const pdf = "/recruitment-documents/deputy-director-announcement-25691209.pdf";
 const path = "/ประกาศรับสมัครรองผู้อำนวยการ-2569";
-const content = `<p><a href="${pdf}" target="_blank" rel="noopener noreferrer">อ่านและดาวน์โหลดประกาศ (PDF)</a></p>`;
+const introduction =
+  "ด้วย สถาบันวิจัยและพัฒนาเทคโนโลยีระบบราง (องค์การมหาชน) จัดตั้งขึ้นโดยพระราชกฤษฎีกาจัดตั้งสถาบันวิจัยและพัฒนาเทคโนโลยีระบบราง (องค์การมหาชน) พ.ศ. 2564 มีความประสงค์จะรับสมัครบุคคลเพื่อสรรหาและคัดเลือกเป็นผู้ดำรงตำแหน่งรองผู้อำนวยการ จำนวน 2 อัตรา ใน (1) ภารกิจงานด้านการวิจัย เทคโนโลยี และนวัตกรรมระบบราง และ (2) ภารกิจงานด้านการบริหารและขับเคลื่อนองค์กร โดยมีรายละเอียด ดังนี้";
+const content = `<figure><img src="/intranet/icons/Logo_RTRDA-1.png" alt="ตราสถาบันวิจัยและพัฒนาเทคโนโลยีระบบราง" width="84" height="75"></figure><p>${introduction}</p><p><a href="${pdf}" target="_blank" rel="noopener noreferrer">อ่านและดาวน์โหลดประกาศ (PDF)</a></p>`;
 // Announcement date printed on page 7.
 export async function applyDeputyAnnouncement(client) {
   await client.query(
@@ -17,7 +19,7 @@ export async function applyDeputyAnnouncement(client) {
       title,
       title,
       content,
-      title,
+      `${title} ${introduction}`,
       "2026-12-08",
       [150],
     ],

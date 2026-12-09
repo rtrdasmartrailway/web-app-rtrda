@@ -20,3 +20,21 @@ describe("deputy director announcement", () => {
     expect(call.args).toContain("2026-12-08");
   });
 });
+
+it("includes the opening paragraph and logo in the announcement", async () => {
+  const calls = [];
+  await applyDeputyAnnouncement({
+    query: async (sql, args) => calls.push({ sql, args }),
+  });
+  const row = calls.find((call) => call.sql.includes('INSERT INTO "ContentRecord"'));
+  expect(row.args[8]).toContain(
+    "ด้วย สถาบันวิจัยและพัฒนาเทคโนโลยีระบบราง (องค์การมหาชน) จัดตั้งขึ้นโดยพระราชกฤษฎีกา",
+  );
+  expect(row.args[8]).toContain(
+    "ภารกิจงานด้านการบริหารและขับเคลื่อนองค์กร โดยมีรายละเอียด ดังนี้",
+  );
+  expect(row.args[8]).toContain("/intranet/icons/Logo_RTRDA-1.png");
+  expect(row.args[8].indexOf("ด้วย สถาบัน")).toBeLessThan(
+    row.args[8].indexOf("อ่านและดาวน์โหลดประกาศ"),
+  );
+});
