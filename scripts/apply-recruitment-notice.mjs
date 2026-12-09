@@ -1,3 +1,4 @@
+import { applyDeputyAnnouncement } from "./deputy-announcement.mjs";
 /** Apply the idempotent recruitment notice to the one imported page only. */
 import process from "node:process";
 import pg from "pg";
@@ -10,6 +11,7 @@ try {
   await client.connect();
   await client.query("BEGIN");
   await applyRecruitmentNoticeOverride(client);
+  await applyDeputyAnnouncement(client);
   await client.query("COMMIT");
   console.log("Recruitment notice applied to th-page-442");
 } catch (error) {
