@@ -38,3 +38,17 @@ it("includes the opening paragraph and logo in the announcement", async () => {
     row.args[8].indexOf("อ่านและดาวน์โหลดประกาศ"),
   );
 });
+
+it("persists the logo as featured media for insert and update", async () => {
+  const calls = [];
+  await applyDeputyAnnouncement({
+    query: async (sql, args) => calls.push({ sql, args }),
+  });
+  const media = calls.find((call) => call.sql.includes('INSERT INTO "MediaAsset"'));
+  const post = calls.find((call) => call.sql.includes('INSERT INTO "ContentRecord"'));
+  expect(media).toBeDefined();
+  expect(media.sql).toContain('ON CONFLICT ("id") DO UPDATE');
+  expect(media.args).toContain("/intranet/icons/Logo_RTRDA-1.png");
+  expect(post.args).toContain(Number(media.args[0]));
+  expect(post.sql).toContain('"featuredMediaId"=EXCLUDED."featuredMediaId"');
+});
