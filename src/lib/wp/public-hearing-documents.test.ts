@@ -29,7 +29,7 @@ function record(overrides: Partial<WpContentRecord> = {}): WpContentRecord {
 }
 
 describe("public hearing document cards", () => {
-  it("renders four ordered draft cards using the standard knowledge grid", async () => {
+  it("renders five ordered draft cards using the standard knowledge grid", async () => {
     const updated = applyPublicHearingDocumentsOverride(record({}));
     const sanitizedHtml = sanitizeContentHtml(updated.contentHtml);
     const groups = buildKnowledgeDocumentGroups(sanitizedHtml, { maxColumns: 3 });
@@ -41,11 +41,11 @@ describe("public hearing document cards", () => {
     expect(groups).toHaveLength(1);
     expect(groups[0]).toMatchObject({ title: "2569", open: false, maxColumns: 3 });
     expect(groups[0].compact).not.toBe(true);
-    expect(groups[0].documents).toHaveLength(4);
-    expect(groups[0].documents[3].description).toBe(
+    expect(groups[0].documents).toHaveLength(5);
+    expect(groups[0].documents[4].description).toBe(
       "(ร่าง) มาตรฐานงานเชื่อมโครงแคร่รถไฟและส่วนประกอบที่ใช้การเชื่อม",
     );
-    expect(updated.contentHtml.match(/อ่านเพิ่มเติม/g)).toHaveLength(4);
+    expect(updated.contentHtml.match(/อ่านเพิ่มเติม/g)).toHaveLength(5);
     expect(
       groups[0].documents.map(
         ({ title, description, coverImage, previewHref, downloadHref }) => ({

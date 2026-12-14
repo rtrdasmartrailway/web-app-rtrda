@@ -27,6 +27,12 @@ export const PUBLIC_HEARING_DOCUMENTS: readonly PublicHearingDocument[] = [
     coverImage: "/public-hearing-documents/rs-6006-2569-seats.png",
   },
   {
+    code: "สทร. RS-6007:2569",
+    title: "มาตรฐานการทดสอบแถบสัมผัสบนแหนบรับไฟฟ้า",
+    href: "/public-hearing-documents/rs-6007-2569-contact-strips.pdf",
+    coverImage: "/public-hearing-documents/rs-6007-2569-contact-strips.png",
+  },
+  {
     code: "สทร. RS-6008:2569",
     title: "มาตรฐานการทดสอบจอแสดงข้อมูลสำหรับผู้โดยสารบนตัวรถไฟ",
     href: "/public-hearing-documents/rs-6008-2569-display.pdf",
