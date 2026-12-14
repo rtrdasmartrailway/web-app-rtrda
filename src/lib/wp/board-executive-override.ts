@@ -325,7 +325,7 @@ function rewritePiangOrColumn(
 
   const role = column.find("h5").first();
   role.empty();
-  role.append(language === "en" ? "Member &amp; Secretary" : "กรรมการและเลขานุการฯ");
+  role.append(language === "en" ? "Board Member and Secretary" : "กรรมการและเลขานุการฯ");
   return true;
 }
 

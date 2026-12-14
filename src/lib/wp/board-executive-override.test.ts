@@ -311,7 +311,7 @@ describe("applyBoardExecutiveOverride", () => {
       "กรรมการและเลขานุการฯ",
     );
     expect(cheerio.load(english.contentHtml, null, false)("h5").text()).toBe(
-      "Member & Secretary",
+      "Board Member and Secretary",
     );
   });
 
