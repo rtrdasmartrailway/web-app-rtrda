@@ -57,6 +57,18 @@ export const VEERACHAI_IMAGE_SRC = "/wp-content/uploads/2026/08/veerachai-archan
 const VEERACHAI_NAME = "ผศ.ดร.วีรชัย อาจหาญ";
 const VEERACHAI_ROLE =
   "กรรมการ<br>ผู้ว่าการ สถาบันวิจัยวิทยาศาสตร์และเทคโนโลยีแห่งประเทศไทย";
+const ENGLISH_BOARD_MEMBER_NAMES = new Set([
+  "Darun Saengshine",
+  "Chanchao Chaiyanukij",
+  "Asst. Prof. Pisit Saeng-Xuto",
+  "Dr. Weeradet Cheevapattananuwong",
+  "Watcharachan Sirisuwannatash",
+  "Dr. Pichet Kunadhamraks",
+  "Anan Pho Nimdaeng",
+  "Pattanaphong Phongsupatsamit",
+  "Pattanaphong Phongnsupatsamit",
+  "Asst. Prof. Dr. Veerachai Archan",
+]);
 const BOARD_CARD_ORDER = new Map([
   ["รศ.ดร. โชติชัย เจริญงาม", 1],
   ["Assoc. Prof. Dr. Chotchai Charoenngam", 1],
@@ -388,6 +400,35 @@ function rewriteEnglishMinistryColumn($: cheerio.CheerioAPI, element: AnyNode): 
   column.find("h4").first().text(REPRESENTATIVE_MINISTRY_NAME_EN);
   column.find("h5").first().empty().append("Ex Officio Board Member");
   return true;
+}
+
+function normalizeEnglishBoardMemberRoles($: cheerio.CheerioAPI): boolean {
+  const board = $(".lightweight-accordion")
+    .filter((_, element) =>
+      /Board of Directors/.test(
+        $(element).find(".lightweight-accordion-title").first().text(),
+      ),
+    )
+    .first();
+  if (!board.length) {
+    return false;
+  }
+
+  let changed = false;
+  board.find(".wp-block-column").each((_, element) => {
+    const column = $(element);
+    if (!ENGLISH_BOARD_MEMBER_NAMES.has(compactText(column.find("h4").first().text()))) {
+      return;
+    }
+
+    const role = column.find("h5").first();
+    if (role.text().trim() === "Board Member" && role.html() === "Board Member") {
+      return;
+    }
+    role.empty().append("Board Member");
+    changed = true;
+  });
+  return changed;
 }
 
 function rewriteEnglishExecutiveColumn($: cheerio.CheerioAPI, element: AnyNode): boolean {
@@ -939,6 +980,8 @@ export function applyBoardExecutiveOverride(record: WpContentRecord): WpContentR
       didRewriteEnglish = rewriteEnglishMinistryColumn($, element) || didRewriteEnglish;
     }
   }
+  const didNormalizeEnglishBoardMemberRoles =
+    record.language === "en" && normalizeEnglishBoardMemberRoles($);
   const didReorderBoard = reorderBoardColumns($);
   const didRemoveSteeringCommitteeCardGrid = removeSteeringCommitteeCardGrid($);
   const didAddAuditCommittee = addAuditCommittee($);
@@ -962,6 +1005,7 @@ export function applyBoardExecutiveOverride(record: WpContentRecord): WpContentR
     !didRewriteResearch &&
     !didRewriteAdmin &&
     !didRewriteEnglish &&
+    !didNormalizeEnglishBoardMemberRoles &&
     !didReorderBoard &&
     !didRemoveSteeringCommitteeCardGrid &&
     !didAddAuditCommittee &&

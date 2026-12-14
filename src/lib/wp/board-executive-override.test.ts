@@ -654,5 +654,30 @@ describe("applyBoardExecutiveOverride", () => {
       expect($(".lightweight-accordion .wp-block-column h4")).toHaveLength(12);
       expect($(".lightweight-accordion .wp-block-column h5")).toHaveLength(12);
     }
+
+    const $english = cheerio.load(english.contentHtml, null, false);
+    const $board = $english(".lightweight-accordion")
+      .filter((_, element) =>
+        $english(element).find("summary").first().text().includes("Board of Directors"),
+      )
+      .first();
+    for (const name of [
+      "Darun Saengshine",
+      "Chanchao Chaiyanukij",
+      "Asst. Prof. Pisit Saeng-Xuto",
+      "Dr. Weeradet Cheevapattananuwong",
+      "Watcharachan Sirisuwannatash",
+      "Dr. Pichet Kunadhamraks",
+      "Anan Pho Nimdaeng",
+      "Pattanaphong Phongsupatsamit",
+      "Asst. Prof. Dr. Veerachai Archan",
+    ]) {
+      const card = $board
+        .find(".wp-block-column")
+        .filter(
+          (_, element) => $english(element).find("h4").first().text().trim() === name,
+        );
+      expect(card.find("h5").first().html(), name).toBe("Board Member");
+    }
   });
 });
