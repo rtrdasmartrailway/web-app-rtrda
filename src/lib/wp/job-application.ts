@@ -15,6 +15,11 @@ const SELECTED_CANDIDATES_TITLE =
   "ประกาศรายชื่อผู้ผ่านการคัดเลือกเพื่อบรรจุแต่งตั้งเป็นเจ้าหน้าที่ของสถาบันฯ ตำแหน่ง นักวิเคราะห์วิชาการ / อาวุโส (วิศวกร)";
 const SELECTED_CANDIDATES_DOCUMENT_URL =
   "/recruitment-documents/selected-candidates-engineer-25691123.pdf";
+const STAFF_SELECTION_DATE = "15 ธันวาคม 2569";
+const STAFF_SELECTION_TITLE =
+  "ประกาศรายชื่อผู้ผ่านการคัดเลือกเพื่อบรรจุแต่งตั้งเป็นเจ้าหน้าที่ของสถาบันฯ ครั้งที่ 2/2569";
+const STAFF_SELECTION_DOCUMENT_URL =
+  "/recruitment-documents/selected-candidates-staff-selection-2-25691215.pdf";
 
 function isJobApplicationPath(path: string): boolean {
   return normalizeRoutePath(path).replace(/^\/en(?=\/)/, "") === JOB_APPLICATION_PATH;
@@ -155,6 +160,81 @@ export function applyJobApplicationNoticeOverride(
   if (!tbody.length) return previous;
 
   let changed = previous !== record;
+  let staffSelectionRow: Cheerio<AnyNode> = tbody
+    .find("tr")
+    .filter(
+      (_, element) =>
+        $(element).find("td").eq(2).text().replace(/\s+/g, " ").trim() ===
+        STAFF_SELECTION_TITLE,
+    )
+    .first();
+
+  if (staffSelectionRow.length && staffSelectionRow.find("td").length < 6) {
+    staffSelectionRow.remove();
+    staffSelectionRow = tbody
+      .find("tr")
+      .filter(
+        (_, element) =>
+          $(element).find("td").eq(2).text().replace(/\s+/g, " ").trim() ===
+          STAFF_SELECTION_TITLE,
+      )
+      .first();
+    changed = true;
+  }
+  if (!staffSelectionRow.length) {
+    staffSelectionRow = $("<tr></tr>");
+    ["", STAFF_SELECTION_DATE, STAFF_SELECTION_TITLE, "–", "–"].forEach((text) => {
+      staffSelectionRow.append(
+        $("<td></td>")
+          .addClass("has-text-align-center")
+          .attr("data-align", "center")
+          .text(text),
+      );
+    });
+    staffSelectionRow.append(
+      $("<td></td>").addClass("has-text-align-center").attr("data-align", "center"),
+    );
+    tbody.prepend(staffSelectionRow);
+    changed = true;
+  }
+  const staffSelectionCells = staffSelectionRow.find("td");
+  const setStaffSelectionCellText = (index: number, text: string) => {
+    const cell = staffSelectionCells.eq(index);
+    if (cell.text().replace(/\s+/g, " ").trim() !== text) {
+      cell.text(text);
+      changed = true;
+    }
+  };
+  setStaffSelectionCellText(1, STAFF_SELECTION_DATE);
+  setStaffSelectionCellText(2, STAFF_SELECTION_TITLE);
+  setStaffSelectionCellText(3, "–");
+  setStaffSelectionCellText(4, "–");
+
+  const staffSelectionDocumentCell = staffSelectionCells.eq(5);
+  let staffSelectionLink: Cheerio<AnyNode> = staffSelectionDocumentCell.find("a").first();
+  if (!staffSelectionLink.length) {
+    staffSelectionDocumentCell.empty();
+    staffSelectionLink = $("<a></a>").text("PDF");
+    staffSelectionDocumentCell.append(staffSelectionLink);
+    changed = true;
+  }
+  if (staffSelectionLink.attr("href") !== STAFF_SELECTION_DOCUMENT_URL) {
+    staffSelectionLink.attr("href", STAFF_SELECTION_DOCUMENT_URL);
+    changed = true;
+  }
+  if (staffSelectionLink.text().trim() !== "PDF") {
+    staffSelectionLink.text("PDF");
+    changed = true;
+  }
+  if (staffSelectionLink.attr("target") !== "_blank") {
+    staffSelectionLink.attr("target", "_blank");
+    changed = true;
+  }
+  if (staffSelectionLink.attr("rel") !== "noreferrer noopener") {
+    staffSelectionLink.attr("rel", "noreferrer noopener");
+    changed = true;
+  }
+
   let row: Cheerio<AnyNode> = tbody
     .find("tr")
     .filter((_, element) =>
@@ -188,7 +268,12 @@ export function applyJobApplicationNoticeOverride(
     changed = true;
   }
 
-  if (row.get(0) !== tbody.find("tr").first().get(0)) {
+  if (staffSelectionRow.length) {
+    if (staffSelectionRow.next().get(0) !== row.get(0)) {
+      staffSelectionRow.after(row);
+      changed = true;
+    }
+  } else if (row.get(0) !== tbody.find("tr").first().get(0)) {
     tbody.prepend(row);
     changed = true;
   }
@@ -228,6 +313,11 @@ export function applyJobApplicationNoticeOverride(
   }
   if (documentLink.attr("rel") !== "noreferrer noopener") {
     documentLink.attr("rel", "noreferrer noopener");
+    changed = true;
+  }
+
+  if (staffSelectionRow.get(0) !== tbody.find("tr").first().get(0)) {
+    tbody.prepend(staffSelectionRow);
     changed = true;
   }
 
