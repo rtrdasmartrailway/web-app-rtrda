@@ -56,7 +56,7 @@ describe("applyJobApplicationNoticeOverride", () => {
       "รับสมัครบุคคลเพื่อคัดเลือกและบรรจุแต่งตั้งเป็นเจ้าหน้าที่ ครั้งที่ 3/2569",
     );
     expect(staffRecruitmentNotice.find("td").eq(5).find("a").attr("href")).toBe(
-      "/recruitment-documents/staff-recruitment-3-2569-25691215.pdf",
+      "/Recruitment_Announcement_rtrda_3/2569",
     );
     expect(staffRecruitmentNotice.find("td").eq(5).find("a").text()).toBe("PDF");
     expect(staffSelectionNotice.find("td").eq(1).text()).toBe("15 ธันวาคม 2569");

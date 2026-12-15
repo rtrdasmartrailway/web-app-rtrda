@@ -3,6 +3,8 @@ import {
   getStandalonePdfPage,
   recruitmentAnnouncementPath,
   recruitmentAnnouncementTitle,
+  recruitmentAnnouncementRound3Path,
+  recruitmentAnnouncementRound3Title,
 } from "./standalone-pdf-pages";
 
 describe("standalone PDF pages", () => {
@@ -26,5 +28,22 @@ describe("standalone PDF pages", () => {
 
   it("returns no page for other paths", () => {
     expect(getStandalonePdfPage("/another-page")).toBeNull();
+  });
+
+  it("provides the round 3/2569 recruitment page with its embedded PDF", () => {
+    const page = getStandalonePdfPage(recruitmentAnnouncementRound3Path);
+
+    expect(page).toMatchObject({
+      path: "/Recruitment_Announcement_rtrda_3/2569",
+      title: "รับสมัครบุคคลเพื่อคัดเลือกและบรรจุแต่งตั้งเป็นเจ้าหน้าที่ ครั้งที่ 3/2569",
+    });
+    expect(page?.title).toBe(recruitmentAnnouncementRound3Title);
+    expect(page?.contentHtml).toContain('<div class="standalone-pdf-page">');
+    expect(page?.contentHtml).toContain(
+      'href="/recruitment-documents/staff-recruitment-3-2569-25691215.pdf"',
+    );
+    expect(page?.contentHtml).toContain(
+      'src="/recruitment-documents/staff-recruitment-3-2569-25691215.pdf#toolbar=1',
+    );
   });
 });
