@@ -15,6 +15,16 @@ const SELECTED_CANDIDATES_TITLE =
   "ประกาศรายชื่อผู้ผ่านการคัดเลือกเพื่อบรรจุแต่งตั้งเป็นเจ้าหน้าที่ของสถาบันฯ ตำแหน่ง นักวิเคราะห์วิชาการ / อาวุโส (วิศวกร)";
 const SELECTED_CANDIDATES_DOCUMENT_URL =
   "/recruitment-documents/selected-candidates-engineer-25691123.pdf";
+const STAFF_SELECTION_DATE = "15 ธันวาคม 2569";
+const STAFF_SELECTION_TITLE =
+  "ประกาศรายชื่อผู้ผ่านการคัดเลือกเพื่อบรรจุแต่งตั้งเป็นเจ้าหน้าที่ของสถาบันฯ ครั้งที่ 2/2569";
+const STAFF_SELECTION_DOCUMENT_URL =
+  "/recruitment-documents/selected-candidates-staff-selection-2-25691215.pdf";
+const STAFF_RECRUITMENT_DATE = "15 ธันวาคม 2569";
+const STAFF_RECRUITMENT_TITLE =
+  "รับสมัครบุคคลเพื่อคัดเลือกและบรรจุแต่งตั้งเป็นเจ้าหน้าที่ ครั้งที่ 3/2569";
+const STAFF_RECRUITMENT_DOCUMENT_URL =
+  "/recruitment-documents/staff-recruitment-3-2569-25691215.pdf";
 
 function isJobApplicationPath(path: string): boolean {
   return normalizeRoutePath(path).replace(/^\/en(?=\/)/, "") === JOB_APPLICATION_PATH;
@@ -155,6 +165,158 @@ export function applyJobApplicationNoticeOverride(
   if (!tbody.length) return previous;
 
   let changed = previous !== record;
+  let staffSelectionRow: Cheerio<AnyNode> = tbody
+    .find("tr")
+    .filter(
+      (_, element) =>
+        $(element).find("td").eq(2).text().replace(/\s+/g, " ").trim() ===
+        STAFF_SELECTION_TITLE,
+    )
+    .first();
+
+  if (staffSelectionRow.length && staffSelectionRow.find("td").length < 6) {
+    staffSelectionRow.remove();
+    staffSelectionRow = tbody
+      .find("tr")
+      .filter(
+        (_, element) =>
+          $(element).find("td").eq(2).text().replace(/\s+/g, " ").trim() ===
+          STAFF_SELECTION_TITLE,
+      )
+      .first();
+    changed = true;
+  }
+  if (!staffSelectionRow.length) {
+    staffSelectionRow = $("<tr></tr>");
+    ["", STAFF_SELECTION_DATE, STAFF_SELECTION_TITLE, "–", "–"].forEach((text) => {
+      staffSelectionRow.append(
+        $("<td></td>")
+          .addClass("has-text-align-center")
+          .attr("data-align", "center")
+          .text(text),
+      );
+    });
+    staffSelectionRow.append(
+      $("<td></td>").addClass("has-text-align-center").attr("data-align", "center"),
+    );
+    tbody.prepend(staffSelectionRow);
+    changed = true;
+  }
+  const staffSelectionCells = staffSelectionRow.find("td");
+  const setStaffSelectionCellText = (index: number, text: string) => {
+    const cell = staffSelectionCells.eq(index);
+    if (cell.text().replace(/\s+/g, " ").trim() !== text) {
+      cell.text(text);
+      changed = true;
+    }
+  };
+  setStaffSelectionCellText(1, STAFF_SELECTION_DATE);
+  setStaffSelectionCellText(2, STAFF_SELECTION_TITLE);
+  setStaffSelectionCellText(3, "–");
+  setStaffSelectionCellText(4, "–");
+
+  const staffSelectionDocumentCell = staffSelectionCells.eq(5);
+  let staffSelectionLink: Cheerio<AnyNode> = staffSelectionDocumentCell.find("a").first();
+  if (!staffSelectionLink.length) {
+    staffSelectionDocumentCell.empty();
+    staffSelectionLink = $("<a></a>").text("PDF");
+    staffSelectionDocumentCell.append(staffSelectionLink);
+    changed = true;
+  }
+  if (staffSelectionLink.attr("href") !== STAFF_SELECTION_DOCUMENT_URL) {
+    staffSelectionLink.attr("href", STAFF_SELECTION_DOCUMENT_URL);
+    changed = true;
+  }
+  if (staffSelectionLink.text().trim() !== "PDF") {
+    staffSelectionLink.text("PDF");
+    changed = true;
+  }
+  if (staffSelectionLink.attr("target") !== "_blank") {
+    staffSelectionLink.attr("target", "_blank");
+    changed = true;
+  }
+  if (staffSelectionLink.attr("rel") !== "noreferrer noopener") {
+    staffSelectionLink.attr("rel", "noreferrer noopener");
+    changed = true;
+  }
+
+  let staffRecruitmentRow: Cheerio<AnyNode> = tbody
+    .find("tr")
+    .filter(
+      (_, element) =>
+        $(element).find("td").eq(2).text().replace(/\s+/g, " ").trim() ===
+        STAFF_RECRUITMENT_TITLE,
+    )
+    .first();
+  if (staffRecruitmentRow.length && staffRecruitmentRow.find("td").length < 6) {
+    staffRecruitmentRow.remove();
+    staffRecruitmentRow = tbody
+      .find("tr")
+      .filter(
+        (_, element) =>
+          $(element).find("td").eq(2).text().replace(/\s+/g, " ").trim() ===
+          STAFF_RECRUITMENT_TITLE,
+      )
+      .first();
+    changed = true;
+  }
+  if (!staffRecruitmentRow.length) {
+    staffRecruitmentRow = $("<tr></tr>");
+    ["", STAFF_RECRUITMENT_DATE, STAFF_RECRUITMENT_TITLE, "–", "–"].forEach((text) => {
+      staffRecruitmentRow.append(
+        $("<td></td>")
+          .addClass("has-text-align-center")
+          .attr("data-align", "center")
+          .text(text),
+      );
+    });
+    staffRecruitmentRow.append(
+      $("<td></td>").addClass("has-text-align-center").attr("data-align", "center"),
+    );
+    tbody.prepend(staffRecruitmentRow);
+    changed = true;
+  }
+
+  const staffRecruitmentCells = staffRecruitmentRow.find("td");
+  const setStaffRecruitmentCellText = (index: number, text: string) => {
+    const cell = staffRecruitmentCells.eq(index);
+    if (cell.text().replace(/\s+/g, " ").trim() !== text) {
+      cell.text(text);
+      changed = true;
+    }
+  };
+  setStaffRecruitmentCellText(1, STAFF_RECRUITMENT_DATE);
+  setStaffRecruitmentCellText(2, STAFF_RECRUITMENT_TITLE);
+  setStaffRecruitmentCellText(3, "–");
+  setStaffRecruitmentCellText(4, "–");
+
+  const staffRecruitmentDocumentCell = staffRecruitmentCells.eq(5);
+  let staffRecruitmentLink: Cheerio<AnyNode> = staffRecruitmentDocumentCell
+    .find("a")
+    .first();
+  if (!staffRecruitmentLink.length) {
+    staffRecruitmentDocumentCell.empty();
+    staffRecruitmentLink = $("<a></a>").text("PDF");
+    staffRecruitmentDocumentCell.append(staffRecruitmentLink);
+    changed = true;
+  }
+  if (staffRecruitmentLink.attr("href") !== STAFF_RECRUITMENT_DOCUMENT_URL) {
+    staffRecruitmentLink.attr("href", STAFF_RECRUITMENT_DOCUMENT_URL);
+    changed = true;
+  }
+  if (staffRecruitmentLink.text().trim() !== "PDF") {
+    staffRecruitmentLink.text("PDF");
+    changed = true;
+  }
+  if (staffRecruitmentLink.attr("target") !== "_blank") {
+    staffRecruitmentLink.attr("target", "_blank");
+    changed = true;
+  }
+  if (staffRecruitmentLink.attr("rel") !== "noreferrer noopener") {
+    staffRecruitmentLink.attr("rel", "noreferrer noopener");
+    changed = true;
+  }
+
   let row: Cheerio<AnyNode> = tbody
     .find("tr")
     .filter((_, element) =>
@@ -188,7 +350,12 @@ export function applyJobApplicationNoticeOverride(
     changed = true;
   }
 
-  if (row.get(0) !== tbody.find("tr").first().get(0)) {
+  if (staffSelectionRow.length) {
+    if (staffSelectionRow.next().get(0) !== row.get(0)) {
+      staffSelectionRow.after(row);
+      changed = true;
+    }
+  } else if (row.get(0) !== tbody.find("tr").first().get(0)) {
     tbody.prepend(row);
     changed = true;
   }
@@ -228,6 +395,20 @@ export function applyJobApplicationNoticeOverride(
   }
   if (documentLink.attr("rel") !== "noreferrer noopener") {
     documentLink.attr("rel", "noreferrer noopener");
+    changed = true;
+  }
+
+  if (staffRecruitmentRow.length) {
+    if (staffRecruitmentRow.next().get(0) !== staffSelectionRow.get(0)) {
+      staffRecruitmentRow.after(staffSelectionRow);
+      changed = true;
+    }
+    if (staffRecruitmentRow.get(0) !== tbody.find("tr").first().get(0)) {
+      tbody.prepend(staffRecruitmentRow);
+      changed = true;
+    }
+  } else if (staffSelectionRow.get(0) !== tbody.find("tr").first().get(0)) {
+    tbody.prepend(staffSelectionRow);
     changed = true;
   }
 

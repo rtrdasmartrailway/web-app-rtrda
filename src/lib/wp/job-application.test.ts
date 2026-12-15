@@ -37,16 +37,36 @@ describe("applyJobApplicationNoticeOverride", () => {
     const updated = applyJobApplicationNoticeOverride(source);
     const $ = cheerio.load(updated.contentHtml, null, false);
     const rows = $("tbody tr").toArray();
-    const eligibleCandidatesNotice = $(rows[0]);
-    const notice = $(rows[2]);
+    const staffRecruitmentNotice = $(rows[0]);
+    const staffSelectionNotice = $(rows[1]);
+    const eligibleCandidatesNotice = $(rows[2]);
+    const notice = $(rows[4]);
 
-    expect($("tbody tr")).toHaveLength(4);
+    expect($("tbody tr")).toHaveLength(6);
     expect(rows.map((row) => $(row).find("td").first().text())).toEqual([
       "1",
       "2",
       "3",
       "4",
+      "5",
+      "6",
     ]);
+    expect(staffRecruitmentNotice.find("td").eq(1).text()).toBe("15 ธันวาคม 2569");
+    expect(staffRecruitmentNotice.find("td").eq(2).text()).toBe(
+      "รับสมัครบุคคลเพื่อคัดเลือกและบรรจุแต่งตั้งเป็นเจ้าหน้าที่ ครั้งที่ 3/2569",
+    );
+    expect(staffRecruitmentNotice.find("td").eq(5).find("a").attr("href")).toBe(
+      "/recruitment-documents/staff-recruitment-3-2569-25691215.pdf",
+    );
+    expect(staffRecruitmentNotice.find("td").eq(5).find("a").text()).toBe("PDF");
+    expect(staffSelectionNotice.find("td").eq(1).text()).toBe("15 ธันวาคม 2569");
+    expect(staffSelectionNotice.find("td").eq(2).text()).toBe(
+      "ประกาศรายชื่อผู้ผ่านการคัดเลือกเพื่อบรรจุแต่งตั้งเป็นเจ้าหน้าที่ของสถาบันฯ ครั้งที่ 2/2569",
+    );
+    expect(staffSelectionNotice.find("td").eq(5).find("a").attr("href")).toBe(
+      "/recruitment-documents/selected-candidates-staff-selection-2-25691215.pdf",
+    );
+    expect(staffSelectionNotice.find("td").eq(5).find("a").text()).toBe("PDF");
     expect(eligibleCandidatesNotice.find("td").eq(1).text()).toBe("23 พฤศจิกายน 2569");
     expect(eligibleCandidatesNotice.find("td").eq(2).text()).toBe(
       "ประกาศรายชื่อผู้ผ่านการคัดเลือกเพื่อบรรจุแต่งตั้งเป็นเจ้าหน้าที่ของสถาบันฯ ตำแหน่ง นักวิเคราะห์วิชาการ / อาวุโส (วิศวกร)",
@@ -64,11 +84,11 @@ describe("applyJobApplicationNoticeOverride", () => {
     );
     expect(eligibleCandidatesNotice.find("td").eq(5).find("a").text()).toBe("PDF");
 
-    expect($(rows[1]).find("td").eq(1).text()).toBe("18 พฤศจิกายน 2569");
-    expect($(rows[1]).find("td").eq(2).text()).toContain(
+    expect($(rows[3]).find("td").eq(1).text()).toBe("18 พฤศจิกายน 2569");
+    expect($(rows[3]).find("td").eq(2).text()).toContain(
       "นักวิเคราะห์วิชาการ / อาวุโส (วิศวกร)",
     );
-    expect($(rows[1]).find("td").eq(5).find("a").attr("href")).toBe(
+    expect($(rows[3]).find("td").eq(5).find("a").attr("href")).toBe(
       "/recruitment-documents/eligible-candidates-engineer-25691118.pdf",
     );
     expect(notice.find("td").eq(1).text()).toBe("1 ตุลาคม 2569");
@@ -82,8 +102,8 @@ describe("applyJobApplicationNoticeOverride", () => {
       "/job-application-policy-planning-support-25691001.pdf",
     );
     expect(notice.find("td").eq(5).find("a").text()).toBe("PDF");
-    expect($(rows[3]).find("td").eq(1).text()).toBe("23 เมษายน 2569");
-    expect($(rows[3]).find("td").eq(4).find("a").attr("href")).toBe("/older-form");
+    expect($(rows[5]).find("td").eq(1).text()).toBe("23 เมษายน 2569");
+    expect($(rows[5]).find("td").eq(4).find("a").attr("href")).toBe("/older-form");
     expect(applyJobApplicationNoticeOverride(updated)).toBe(updated);
   });
 
