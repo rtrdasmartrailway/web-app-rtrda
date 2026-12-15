@@ -20,6 +20,11 @@ const STAFF_SELECTION_TITLE =
   "ประกาศรายชื่อผู้ผ่านการคัดเลือกเพื่อบรรจุแต่งตั้งเป็นเจ้าหน้าที่ของสถาบันฯ ครั้งที่ 2/2569";
 const STAFF_SELECTION_DOCUMENT_URL =
   "/recruitment-documents/selected-candidates-staff-selection-2-25691215.pdf";
+const STAFF_RECRUITMENT_DATE = "15 ธันวาคม 2569";
+const STAFF_RECRUITMENT_TITLE =
+  "รับสมัครบุคคลเพื่อคัดเลือกและบรรจุแต่งตั้งเป็นเจ้าหน้าที่ ครั้งที่ 3/2569";
+const STAFF_RECRUITMENT_DOCUMENT_URL =
+  "/recruitment-documents/staff-recruitment-3-2569-25691215.pdf";
 
 function isJobApplicationPath(path: string): boolean {
   return normalizeRoutePath(path).replace(/^\/en(?=\/)/, "") === JOB_APPLICATION_PATH;
@@ -235,6 +240,83 @@ export function applyJobApplicationNoticeOverride(
     changed = true;
   }
 
+  let staffRecruitmentRow: Cheerio<AnyNode> = tbody
+    .find("tr")
+    .filter(
+      (_, element) =>
+        $(element).find("td").eq(2).text().replace(/\s+/g, " ").trim() ===
+        STAFF_RECRUITMENT_TITLE,
+    )
+    .first();
+  if (staffRecruitmentRow.length && staffRecruitmentRow.find("td").length < 6) {
+    staffRecruitmentRow.remove();
+    staffRecruitmentRow = tbody
+      .find("tr")
+      .filter(
+        (_, element) =>
+          $(element).find("td").eq(2).text().replace(/\s+/g, " ").trim() ===
+          STAFF_RECRUITMENT_TITLE,
+      )
+      .first();
+    changed = true;
+  }
+  if (!staffRecruitmentRow.length) {
+    staffRecruitmentRow = $("<tr></tr>");
+    ["", STAFF_RECRUITMENT_DATE, STAFF_RECRUITMENT_TITLE, "–", "–"].forEach((text) => {
+      staffRecruitmentRow.append(
+        $("<td></td>")
+          .addClass("has-text-align-center")
+          .attr("data-align", "center")
+          .text(text),
+      );
+    });
+    staffRecruitmentRow.append(
+      $("<td></td>").addClass("has-text-align-center").attr("data-align", "center"),
+    );
+    tbody.prepend(staffRecruitmentRow);
+    changed = true;
+  }
+
+  const staffRecruitmentCells = staffRecruitmentRow.find("td");
+  const setStaffRecruitmentCellText = (index: number, text: string) => {
+    const cell = staffRecruitmentCells.eq(index);
+    if (cell.text().replace(/\s+/g, " ").trim() !== text) {
+      cell.text(text);
+      changed = true;
+    }
+  };
+  setStaffRecruitmentCellText(1, STAFF_RECRUITMENT_DATE);
+  setStaffRecruitmentCellText(2, STAFF_RECRUITMENT_TITLE);
+  setStaffRecruitmentCellText(3, "–");
+  setStaffRecruitmentCellText(4, "–");
+
+  const staffRecruitmentDocumentCell = staffRecruitmentCells.eq(5);
+  let staffRecruitmentLink: Cheerio<AnyNode> = staffRecruitmentDocumentCell
+    .find("a")
+    .first();
+  if (!staffRecruitmentLink.length) {
+    staffRecruitmentDocumentCell.empty();
+    staffRecruitmentLink = $("<a></a>").text("PDF");
+    staffRecruitmentDocumentCell.append(staffRecruitmentLink);
+    changed = true;
+  }
+  if (staffRecruitmentLink.attr("href") !== STAFF_RECRUITMENT_DOCUMENT_URL) {
+    staffRecruitmentLink.attr("href", STAFF_RECRUITMENT_DOCUMENT_URL);
+    changed = true;
+  }
+  if (staffRecruitmentLink.text().trim() !== "PDF") {
+    staffRecruitmentLink.text("PDF");
+    changed = true;
+  }
+  if (staffRecruitmentLink.attr("target") !== "_blank") {
+    staffRecruitmentLink.attr("target", "_blank");
+    changed = true;
+  }
+  if (staffRecruitmentLink.attr("rel") !== "noreferrer noopener") {
+    staffRecruitmentLink.attr("rel", "noreferrer noopener");
+    changed = true;
+  }
+
   let row: Cheerio<AnyNode> = tbody
     .find("tr")
     .filter((_, element) =>
@@ -316,7 +398,16 @@ export function applyJobApplicationNoticeOverride(
     changed = true;
   }
 
-  if (staffSelectionRow.get(0) !== tbody.find("tr").first().get(0)) {
+  if (staffRecruitmentRow.length) {
+    if (staffRecruitmentRow.next().get(0) !== staffSelectionRow.get(0)) {
+      staffRecruitmentRow.after(staffSelectionRow);
+      changed = true;
+    }
+    if (staffRecruitmentRow.get(0) !== tbody.find("tr").first().get(0)) {
+      tbody.prepend(staffRecruitmentRow);
+      changed = true;
+    }
+  } else if (staffSelectionRow.get(0) !== tbody.find("tr").first().get(0)) {
     tbody.prepend(staffSelectionRow);
     changed = true;
   }
