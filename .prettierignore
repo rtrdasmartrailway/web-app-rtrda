@@ -7,4 +7,5 @@ src/generated
 prisma/migrations
 reports
 package-lock.json
+public/pdfjs-wasm
 *.md

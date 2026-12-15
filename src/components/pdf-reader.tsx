@@ -189,7 +189,10 @@ export function PdfReader({
           "pdfjs-dist/build/pdf.worker.min.mjs",
           import.meta.url,
         ).toString();
-        loadingTask = getDocument({ data: await response.arrayBuffer() });
+        loadingTask = getDocument({
+          data: await response.arrayBuffer(),
+          wasmUrl: "/pdfjs-wasm/",
+        });
         const document = await loadingTask.promise;
         const availableWidth = Math.max(1, pages.clientWidth - 32);
         const pixelRatio = window.devicePixelRatio || 1;

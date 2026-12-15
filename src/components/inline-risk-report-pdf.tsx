@@ -47,7 +47,10 @@ export function InlineRiskReportPdf({
           "pdfjs-dist/build/pdf.worker.min.mjs",
           import.meta.url,
         ).toString();
-        loadingTask = getDocument({ data: await response.arrayBuffer() });
+        loadingTask = getDocument({
+          data: await response.arrayBuffer(),
+          wasmUrl: "/pdfjs-wasm/",
+        });
         const document = await loadingTask.promise;
         if (cancelled) return;
 
