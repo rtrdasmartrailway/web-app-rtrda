@@ -17,6 +17,12 @@ const PROCUREMENT_PLAN_ROWS_2570 = [
     href: "/procurement-documents/procurement-plan-2570-20261202.pdf",
   },
   {
+    date: "1 ธันวาคม 2569",
+    project:
+      "จ้างที่ปรึกษาโครงการวิจัยและพัฒนาระบบติดตามและประเมินสภาพโครงสร้างทางยกระดับรถไฟ",
+    href: "/procurement-documents/procurement-plan-2570-20261201.pdf",
+  },
+  {
     date: "23 พฤศจิกายน 2569",
     project: "เช่ารถยนต์ไฟฟ้า จำนวน 1 คัน",
     href: "/procurement-documents/procurement-plan-2570-25691123.pdf",
