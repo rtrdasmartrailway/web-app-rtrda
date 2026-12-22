@@ -154,6 +154,16 @@ const procurementDraftRows2570: TableRowSpec[] = [
 
 const procurementInvitationRows2570: TableRowSpec[] = [
   {
+    matchText: "สทร.03/2570",
+    cells: [
+      "21 ธันวาคม 2569",
+      "ประกวดราคาเช่ารถยนต์ไฟฟ้า จำนวน 1 คัน ระยะเวลา 5 ปี ด้วยวิธีประกวดราคาอิเล็กทรอนิกส์ (e-bidding)",
+      "1,202,000.00",
+      "สทร.03/2570",
+    ],
+    href: "/procurement-documents/procurement-invitation-ev-rental-5-years-2570-25691221.pdf",
+  },
+  {
     matchText: "สทร.02/2570",
     cells: [
       "10 พฤศจิกายน 2569",

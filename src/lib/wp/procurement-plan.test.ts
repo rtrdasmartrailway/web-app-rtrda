@@ -108,7 +108,7 @@ describe("applyProcurementPlanOverride", () => {
       "PDF",
     ]);
     expect(rows.eq(2).find("a").attr("href")).toBe(
-      "/procurement-documents/procurement-plan-2570-20261201.pdf",
+      "/procurement-documents/procurement-plan-2570-20261201-revised-20261215.pdf",
     );
     expect(
       rows
@@ -169,7 +169,7 @@ describe("applyProcurementPlanOverride", () => {
       "จ้างที่ปรึกษาโครงการวิจัยและพัฒนาระบบติดตามและประเมินสภาพโครงสร้างทางยกระดับรถไฟ",
     );
     expect(rows.eq(2).find("a").attr("href")).toBe(
-      "/procurement-documents/procurement-plan-2570-20261201.pdf",
+      "/procurement-documents/procurement-plan-2570-20261201-revised-20261215.pdf",
     );
     expect(rows.eq(3).find("td").eq(2).text().trim()).toBe("เช่ารถยนต์ไฟฟ้า จำนวน 1 คัน");
     expect(rows.eq(3).find("a").attr("href")).toBe("/november.pdf");
