@@ -7,6 +7,7 @@ RUN apt-get update \
   && rm -rf /var/lib/apt/lists/*
 
 COPY package.json package-lock.json ./
+COPY scripts/selector-compat.mjs ./scripts/selector-compat.mjs
 # Reuse verified Prisma engine downloads without changing build networking.
 RUN --mount=type=cache,id=rtrda-prisma-engine-cache,target=/root/.cache/prisma \
     npm ci --no-audit --no-fund
